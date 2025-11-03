@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\CoreGraphEdge;
+use App\Models\CoreGraphNode;
 use App\Services\Graph\GraphCacheService;
 use Illuminate\Support\Facades\Log;
 
@@ -25,13 +26,18 @@ class CoreGraphEdgeObserver
      */
     public function created(CoreGraphEdge $edge): void
     {
-        // Invalidate caches for both connected nodes
-        $this->cacheService->invalidateEdge($edge->source_node_id, $edge->target_node_id);
+        // Get the actual node IDs from the GUIDs
+        $sourceNode = CoreGraphNode::where('guid', $edge->source_node_guid)->first();
+        $targetNode = CoreGraphNode::where('guid', $edge->target_node_guid)->first();
+        
+        if ($sourceNode && $targetNode) {
+            $this->cacheService->invalidateEdge($sourceNode->id, $targetNode->id);
+        }
         
         Log::info('Edge created, caches invalidated', [
             'edge_id' => $edge->id,
-            'source' => $edge->source_node_id,
-            'target' => $edge->target_node_id,
+            'source_guid' => $edge->source_node_guid,
+            'target_guid' => $edge->target_node_guid,
         ]);
     }
     
@@ -40,13 +46,18 @@ class CoreGraphEdgeObserver
      */
     public function updated(CoreGraphEdge $edge): void
     {
-        // Invalidate caches for both connected nodes
-        $this->cacheService->invalidateEdge($edge->source_node_id, $edge->target_node_id);
+        // Get the actual node IDs from the GUIDs
+        $sourceNode = CoreGraphNode::where('guid', $edge->source_node_guid)->first();
+        $targetNode = CoreGraphNode::where('guid', $edge->target_node_guid)->first();
+        
+        if ($sourceNode && $targetNode) {
+            $this->cacheService->invalidateEdge($sourceNode->id, $targetNode->id);
+        }
         
         Log::info('Edge updated, caches invalidated', [
             'edge_id' => $edge->id,
-            'source' => $edge->source_node_id,
-            'target' => $edge->target_node_id,
+            'source_guid' => $edge->source_node_guid,
+            'target_guid' => $edge->target_node_guid,
         ]);
     }
     
@@ -55,13 +66,18 @@ class CoreGraphEdgeObserver
      */
     public function deleted(CoreGraphEdge $edge): void
     {
-        // Invalidate caches for both connected nodes
-        $this->cacheService->invalidateEdge($edge->source_node_id, $edge->target_node_id);
+        // Get the actual node IDs from the GUIDs
+        $sourceNode = CoreGraphNode::where('guid', $edge->source_node_guid)->first();
+        $targetNode = CoreGraphNode::where('guid', $edge->target_node_guid)->first();
+        
+        if ($sourceNode && $targetNode) {
+            $this->cacheService->invalidateEdge($sourceNode->id, $targetNode->id);
+        }
         
         Log::info('Edge deleted, caches invalidated', [
             'edge_id' => $edge->id,
-            'source' => $edge->source_node_id,
-            'target' => $edge->target_node_id,
+            'source_guid' => $edge->source_node_guid,
+            'target_guid' => $edge->target_node_guid,
         ]);
     }
     

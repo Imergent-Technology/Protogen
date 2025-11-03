@@ -44,7 +44,7 @@ class SceneItemApiTest extends TestCase
             ]);
         }
 
-        $response = $this->getJson('/api/scene-items?scene_id=' . $scene->id);
+        $response = $this->getJson('/api/scenes/scene-items/scene/' . $scene->id);
 
         $response->assertStatus(200)
                 ->assertJsonStructure([

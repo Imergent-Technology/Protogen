@@ -1,6 +1,10 @@
 // Scene System Types
 // This file defines the TypeScript interfaces for the Scene layer of the Protogen architecture
 
+import { SceneItem, SlideConfig, DefaultSlideAnimation } from '../systems/scene/types';
+import { Subgraph } from '../services/ApiClient';
+import { Position, Dimensions } from '../systems/scene/types';
+
 export interface Scene {
   id: number;
   guid: string;
@@ -11,21 +15,25 @@ export interface Scene {
   config: SceneConfig;
   meta: SceneMetadata;
   style: SceneStyle;
+  slide_config?: SlideConfig;
+  default_slide_animation?: DefaultSlideAnimation;
   is_active: boolean;
   is_public: boolean;
   created_by: number;
+  tenant_id?: number;
+  subgraph_id?: number;
   published_at?: string;
   created_at: string;
   updated_at: string;
   
   // Relationships
-  nodes?: SceneNode[];
-  edges?: SceneEdge[];
-  stage?: any; // Stage type from shared library
+  items?: SceneItem[];
+  subgraph?: Subgraph;
+  slides?: Slide[];
   creator?: any; // User type from shared library
 }
 
-export type SceneType = 'system' | 'stage' | 'custom' | 'template';
+export type SceneType = 'graph' | 'card' | 'document' | 'dashboard' | 'image' | 'custom' | 'roadmap';
 
 export interface SceneConfig {
   layout?: SceneLayout;
@@ -145,270 +153,128 @@ export interface FontSettings {
   color?: string;
 }
 
-// Scene Node Types
-export interface SceneNode {
-  id: number;
-  guid: string;
-  scene_id: number;
-  core_node_guid?: string;
-  node_type: string;
-  position: NodePosition;
-  dimensions: NodeDimensions;
-  meta: NodeMetadata;
-  style: NodeStyle;
-  z_index: number;
-  is_visible: boolean;
-  is_locked: boolean;
-  transform: NodeTransform;
-  created_at: string;
-  updated_at: string;
-  
-  // Relationships
-  scene?: Scene;
-  coreNode?: any; // CoreGraphNode type from shared library
-  outgoingEdges?: SceneEdge[];
-  incomingEdges?: SceneEdge[];
-}
-
-export interface NodePosition {
-  x: number;
-  y: number;
-  z?: number;
-}
-
-export interface NodeDimensions {
-  width: number;
-  height: number;
-  depth?: number;
-}
-
-export interface NodeMetadata {
-  label?: string;
-  description?: string;
-  tags?: string[];
-  priority?: number;
-  status?: string;
-  [key: string]: any;
-}
-
+// Node and Edge Style Types (for SceneItem styling)
 export interface NodeStyle {
-  // Visual properties
   backgroundColor?: string;
   borderColor?: string;
   borderWidth?: number;
   borderRadius?: number;
   shadow?: ShadowStyle;
-  
-  // Icon and content
-  icon?: string;
-  iconColor?: string;
-  iconSize?: number;
-  textColor?: string;
-  fontSize?: number;
-  fontWeight?: string;
-  
-  // State-based styles
-  hover?: Partial<NodeStyle>;
-  selected?: Partial<NodeStyle>;
-  active?: Partial<NodeStyle>;
-  disabled?: Partial<NodeStyle>;
-  
-  // Animation
-  transition?: TransitionStyle;
-  
+  text?: TextStyle;
+  icon?: IconStyle;
+  [key: string]: any;
+}
+
+export interface EdgeStyle {
+  color?: string;
+  width?: number;
+  style?: 'solid' | 'dashed' | 'dotted';
+  arrow?: ArrowStyle;
+  label?: TextStyle;
   [key: string]: any;
 }
 
 export interface ShadowStyle {
-  color: string;
-  blur: number;
-  offsetX: number;
-  offsetY: number;
-  spread: number;
+  color?: string;
+  offsetX?: number;
+  offsetY?: number;
+  blur?: number;
+  spread?: number;
 }
 
-export interface TransitionStyle {
-  property: string;
+export interface TextStyle {
+  fontFamily?: string;
+  fontSize?: number;
+  fontWeight?: string;
+  color?: string;
+  textAlign?: 'left' | 'center' | 'right';
+  textDecoration?: 'none' | 'underline' | 'line-through';
+}
+
+export interface IconStyle {
+  name?: string;
+  size?: number;
+  color?: string;
+  position?: 'left' | 'right' | 'top' | 'bottom' | 'center';
+}
+
+export interface ArrowStyle {
+  enabled?: boolean;
+  size?: number;
+  color?: string;
+  shape?: 'triangle' | 'circle' | 'square' | 'diamond';
+}
+
+// Slide Types (for card scenes)
+export interface Slide {
+  id: number;
+  scene_id: number;
+  name: string;
+  description?: string;
+  order: number;
+  entrance_animation?: SlideAnimation;
+  exit_animation?: SlideAnimation;
+  duration?: number;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SlideAnimation {
+  type: AnimationType;
+  direction?: AnimationDirection;
+  distance?: AnimationDistance;
   duration: number;
   easing: string;
   delay?: number;
 }
 
-export interface NodeTransform {
-  scale: { x: number; y: number; z?: number };
-  rotation: { x: number; y: number; z?: number };
-  skew: { x: number; y: number };
-}
+export type AnimationType = 'fade' | 'slide' | 'scale' | 'rotate' | 'flip' | 'bounce' | 'elastic';
+export type AnimationDirection = 'up' | 'down' | 'left' | 'right' | 'in' | 'out';
+export type AnimationDistance = 'small' | 'medium' | 'large' | number;
 
-// Scene Edge Types
-export interface SceneEdge {
-  id: number;
-  guid: string;
-  scene_id: number;
-  core_edge_guid?: string;
-  source_node_id: number;
-  target_node_id: number;
-  edge_type: string;
-  path: EdgePath;
-  meta: EdgeMetadata;
-  style: EdgeStyle;
-  is_visible: boolean;
-  is_locked: boolean;
-  transform: EdgeTransform;
-  created_at: string;
-  updated_at: string;
-  
-  // Relationships
-  scene?: Scene;
-  coreEdge?: any; // CoreGraphEdge type from shared library
-  sourceNode?: SceneNode;
-  targetNode?: SceneNode;
-}
-
-export interface EdgePath {
-  type: 'straight' | 'curved' | 'orthogonal' | 'manhattan' | 'custom';
-  points?: Point[];
-  curvature?: number;
-  offset?: number;
-}
-
-export interface Point {
-  x: number;
-  y: number;
-  z?: number;
-}
-
-export interface EdgeMetadata {
-  label?: string;
-  weight?: number;
-  direction?: 'forward' | 'backward' | 'bidirectional';
-  tags?: string[];
-  [key: string]: any;
-}
-
-export interface EdgeStyle {
-  // Line properties
-  color: string;
-  width: number;
-  style: 'solid' | 'dashed' | 'dotted' | 'double';
-  opacity: number;
-  
-  // Arrow properties
-  sourceArrow?: ArrowStyle;
-  targetArrow?: ArrowStyle;
-  
-  // State-based styles
-  hover?: Partial<EdgeStyle>;
-  selected?: Partial<EdgeStyle>;
-  active?: Partial<EdgeStyle>;
-  
-  // Animation
-  animation?: EdgeAnimation;
-  
-  [key: string]: any;
-}
-
-export interface ArrowStyle {
-  shape: 'none' | 'triangle' | 'circle' | 'diamond' | 'cross';
-  size: number;
-  color: string;
-  fill: boolean;
-}
-
-export interface EdgeAnimation {
-  flow?: boolean;
-  flowSpeed?: number;
-  flowColor?: string;
-  pulse?: boolean;
-  pulseSpeed?: number;
-}
-
-export interface EdgeTransform {
-  scale: { x: number; y: number };
-  rotation: number;
-  offset: { x: number; y: number };
-}
-
-// Scene Creation and Update Types
+// Scene Request Types
 export interface CreateSceneRequest {
   name: string;
   slug?: string;
   description?: string;
   scene_type: SceneType;
-  config?: Partial<SceneConfig>;
-  meta?: Partial<SceneMetadata>;
-  style?: Partial<SceneStyle>;
-  is_active?: boolean;
+  config?: SceneConfig;
+  meta?: SceneMetadata;
+  style?: SceneStyle;
+  slide_config?: SlideConfig;
+  default_slide_animation?: DefaultSlideAnimation;
   is_public?: boolean;
+  subgraph_id?: number;
 }
 
 export interface UpdateSceneRequest extends Partial<CreateSceneRequest> {
-  id: number;
+  id?: number;
 }
 
-export interface CreateSceneNodeRequest {
+export interface CreateSceneItemRequest {
   scene_id: number;
-  core_node_guid?: string;
-  node_type: string;
-  position: NodePosition;
-  dimensions?: Partial<NodeDimensions>;
-  meta?: Partial<NodeMetadata>;
-  style?: Partial<NodeStyle>;
+  slide_id?: number;
+  item_type: SceneItemType;
+  item_id?: number;
+  item_guid?: string;
+  position: Position & { z: number };
+  dimensions: Dimensions;
+  style?: Record<string, any>;
+  meta?: Record<string, any>;
+  is_visible?: boolean;
   z_index?: number;
-  is_visible?: boolean;
-  is_locked?: boolean;
 }
 
-export interface UpdateSceneNodeRequest extends Partial<CreateSceneNodeRequest> {
-  id: number;
-}
-
-export interface CreateSceneEdgeRequest {
-  scene_id: number;
-  core_edge_guid?: string;
-  source_node_id: number;
-  target_node_id: number;
-  edge_type: string;
-  path?: Partial<EdgePath>;
-  meta?: Partial<EdgeMetadata>;
-  style?: Partial<EdgeStyle>;
-  is_visible?: boolean;
-  is_locked?: boolean;
-}
-
-export interface UpdateSceneEdgeRequest extends Partial<CreateSceneEdgeRequest> {
-  id: number;
-}
-
-// Scene Rendering Types
-export interface SceneRenderOptions {
-  showLabels: boolean;
-  showIcons: boolean;
-  showGrid: boolean;
-  showBounds: boolean;
-  animationSpeed: number;
-  quality: 'low' | 'medium' | 'high';
-}
-
-export interface SceneViewport {
-  x: number;
-  y: number;
-  zoom: number;
-  rotation: number;
-}
-
-export interface SceneSelection {
-  nodes: string[];
-  edges: string[];
-  area?: { x: number; y: number; width: number; height: number };
+export interface UpdateSceneItemRequest extends Partial<CreateSceneItemRequest> {
+  id?: number;
 }
 
 // Scene Export/Import Types
 export interface SceneExport {
   version: string;
   scene: Omit<Scene, 'id' | 'created_at' | 'updated_at'>;
-  nodes: Omit<SceneNode, 'id' | 'scene_id' | 'created_at' | 'updated_at'>[];
-  edges: Omit<SceneEdge, 'id' | 'scene_id' | 'created_at' | 'updated_at'>[];
+  items: Omit<SceneItem, 'id' | 'scene_id' | 'created_at' | 'updated_at'>[];
   metadata: {
     exportedAt: string;
     exportedBy: string;
@@ -418,12 +284,11 @@ export interface SceneExport {
 
 export interface SceneImport {
   scene: CreateSceneRequest;
-  nodes: CreateSceneNodeRequest[];
-  edges: CreateSceneEdgeRequest[];
-  options: {
-    overwrite?: boolean;
-    merge?: boolean;
-    validateOnly?: boolean;
+  items: CreateSceneItemRequest[];
+  metadata: {
+    importedAt: string;
+    importedBy: string;
+    source: string;
   };
 }
 
@@ -440,7 +305,7 @@ export interface SceneValidationError {
   code: string;
   message: string;
   path: string[];
-  severity: 'critical' | 'high' | 'medium' | 'low';
+  context?: any;
 }
 
 export interface SceneValidationWarning {
@@ -448,7 +313,7 @@ export interface SceneValidationWarning {
   code: string;
   message: string;
   path: string[];
-  severity: 'medium' | 'low';
+  context?: any;
 }
 
 export interface SceneValidationSuggestion {
@@ -456,29 +321,40 @@ export interface SceneValidationSuggestion {
   code: string;
   message: string;
   path: string[];
-  impact: 'high' | 'medium' | 'low';
+  context?: any;
 }
 
-// Scene Performance Types
+// Scene Viewport and Selection
+export interface SceneViewport {
+  x: number;
+  y: number;
+  zoom: number;
+  rotation: number;
+}
+
+export interface SceneSelection {
+  items: string[];
+  area?: { x: number; y: number; width: number; height: number };
+}
+
+// Scene Performance and Events
 export interface ScenePerformanceMetrics {
   renderTime: number;
+  frameRate: number;
+  memoryUsage: number;
   nodeCount: number;
   edgeCount: number;
-  memoryUsage: number;
-  fps: number;
-  interactions: {
-    drag: boolean;
-    zoom: boolean;
-    pan: boolean;
-  };
 }
 
-// Scene Event Types
+export interface SceneRenderOptions {
+  quality: 'low' | 'medium' | 'high';
+  antialiasing: boolean;
+  shadows: boolean;
+  animations: boolean;
+}
+
 export interface SceneEvent {
-  type: 'node:select' | 'node:deselect' | 'node:move' | 'node:resize' | 
-        'edge:select' | 'edge:deselect' | 'edge:move' | 'edge:resize' |
-        'viewport:change' | 'selection:change' | 'scene:load' | 'scene:save';
-  target: 'node' | 'edge' | 'viewport' | 'selection' | 'scene';
+  type: string;
   data: any;
   timestamp: number;
   source: 'user' | 'system' | 'api';
@@ -487,8 +363,7 @@ export interface SceneEvent {
 // Scene State Management
 export interface SceneState {
   scene: Scene | null;
-  nodes: SceneNode[];
-  edges: SceneEdge[];
+  items: SceneItem[];
   selection: SceneSelection;
   viewport: SceneViewport;
   renderOptions: SceneRenderOptions;
@@ -499,8 +374,8 @@ export interface SceneState {
 }
 
 // Utility Types
-export type SceneNodeType = 'core' | 'phantom' | 'template' | 'custom';
-export type SceneEdgeType = 'core' | 'phantom' | 'template' | 'custom';
-export type SceneLayoutAlgorithm = 'force' | 'grid' | 'hierarchical' | 'circular' | 'manual';
-export type SceneAnimationType = 'entrance' | 'exit' | 'transition' | 'interaction';
-export type SceneInteractionMode = 'view' | 'edit' | 'design' | 'present';
+export type SceneItemType = 'node' | 'edge' | 'text' | 'image' | 'video' | 'custom';
+
+// Re-export types from systems
+export type { SceneItem, SlideConfig, DefaultSlideAnimation, Position, Dimensions } from '../systems/scene/types';
+export type { Subgraph } from '../services/ApiClient';

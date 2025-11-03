@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, FileText, Grid, Layers, Image, Code, Settings } from 'lucide-react';
+import { Plus, FileText, Grid, Layers, Image, Code, Settings, Calendar } from 'lucide-react';
 import { Button, Card, Badge } from '../../../components';
 import { SceneType, SceneTypeManagerProps, SceneTypeId } from '../types';
 import { useAuthoringPermissions } from '../hooks/useAuthoringPermissions';
@@ -73,6 +73,16 @@ const SceneTypeManager: React.FC<SceneTypeManagerProps> = ({
       icon: Code,
       category: 'custom',
       features: ['Custom components', 'Flexible layout', 'API integration', 'Extensible'],
+      isBuiltIn: true,
+      isEnabled: true
+    },
+    {
+      id: 'roadmap',
+      name: 'Roadmap Scene',
+      description: 'Project timeline with phases, milestones, and progress tracking',
+      icon: Calendar,
+      category: 'planning',
+      features: ['Phase management', 'Milestone tracking', 'Progress visualization', 'Architecture linking'],
       isBuiltIn: true,
       isEnabled: true
     }

@@ -6,7 +6,7 @@
 
 import { useState } from 'react';
 import { GraphStudio } from '@protogen/shared/systems/graph-studio';
-import { CoreGraphNode } from '@protogen/shared';
+import { CoreGraphNode, FeedbackButton } from '@protogen/shared';
 import { useGraphScene } from '../hooks/useGraphScene';
 import { NodeDetailDialog } from './NodeDetailDialog';
 
@@ -69,7 +69,7 @@ export function GraphSceneViewer({
   };
 
   return (
-    <div className={`w-full h-full ${className}`}>
+    <div className={`w-full h-full relative ${className}`}>
       <GraphStudio
         subgraphId={subgraphId}
         onNodeSelect={handleNodeSelect}
@@ -77,6 +77,26 @@ export function GraphSceneViewer({
         loading={loading}
         className="w-full h-full"
       />
+
+      {/* Feedback Buttons Overlay */}
+      <div className="absolute top-4 right-4 flex flex-col space-y-2">
+        <FeedbackButton
+          contentType="scene"
+          contentId={sceneId?.toString() || 'unknown'}
+          feedbackType="comment"
+          variant="outline"
+          size="sm"
+          showLabel={false}
+        />
+        <FeedbackButton
+          contentType="scene"
+          contentId={sceneId?.toString() || 'unknown'}
+          feedbackType="bookmark"
+          variant="outline"
+          size="sm"
+          showLabel={false}
+        />
+      </div>
 
       {/* Node Detail Dialog */}
       {showNodeDetail && detailNode && (

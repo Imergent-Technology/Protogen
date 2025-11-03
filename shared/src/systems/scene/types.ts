@@ -63,7 +63,7 @@ export interface SlideConfig {
 /**
  * Scene type enumeration
  */
-export type SceneType = 'graph' | 'card' | 'document' | 'dashboard' | 'custom';
+export type SceneType = 'graph' | 'card' | 'document' | 'dashboard' | 'custom' | 'roadmap';
 
 /**
  * Scene with slide animation support

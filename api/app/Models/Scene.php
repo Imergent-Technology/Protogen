@@ -83,6 +83,26 @@ class Scene extends Model
         return $this->hasMany(SceneItem::class);
     }
 
+    public function outgoingLinks(): HasMany
+    {
+        return $this->hasMany(SceneLink::class, 'source_scene_id');
+    }
+
+    public function incomingLinks(): HasMany
+    {
+        return $this->hasMany(SceneLink::class, 'target_scene_id');
+    }
+
+    public function linkedScenes(): HasMany
+    {
+        return $this->hasMany(SceneLink::class, 'source_scene_id')->with('targetScene');
+    }
+
+    public function linkedFromScenes(): HasMany
+    {
+        return $this->hasMany(SceneLink::class, 'target_scene_id')->with('sourceScene');
+    }
+
     // Scopes
     public function scopeActive($query)
     {

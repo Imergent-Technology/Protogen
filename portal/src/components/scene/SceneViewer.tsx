@@ -9,8 +9,14 @@ import React, { useEffect } from 'react';
 import { Card, CardContent, Button } from '@protogen/shared';
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { useScene, SlideAnimator } from '@protogen/shared/systems/scene';
+import { useNavigator } from '@protogen/shared/systems/navigator';
+import { FeedbackButton, SyncIndicator } from '@protogen/shared/components';
 import type { NavigationDirection } from '@protogen/shared/systems/scene';
 import { GraphSceneViewer } from '../../features/graph-viewer';
+import { CardSceneViewer } from '../../features/card-viewer';
+import { DocumentSceneViewer } from '../../features/document-viewer';
+import { DashboardSceneViewer } from '../../features/dashboard-viewer';
+import { RoadmapSceneViewer } from '../../features/roadmap-viewer';
 
 interface SceneViewerProps {
   sceneId: number | string;
@@ -26,6 +32,7 @@ export const SceneViewer: React.FC<SceneViewerProps> = ({ sceneId, className }) 
     isLoading,
     isAnimating,
     loadScene,
+    navigateToSlide,
     nextSlide,
     previousSlide,
     reset,
@@ -35,12 +42,80 @@ export const SceneViewer: React.FC<SceneViewerProps> = ({ sceneId, className }) 
     getSlideExitAnimation,
   } = useScene();
 
+  const { navigateTo, updateContext } = useNavigator();
+
   // Load scene on mount
   useEffect(() => {
     if (sceneId) {
       loadScene(sceneId);
     }
   }, [sceneId, loadScene]);
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      // Only handle if no input is focused
+      if (document.activeElement?.tagName === 'INPUT' || 
+          document.activeElement?.tagName === 'TEXTAREA') {
+        return;
+      }
+
+      switch (event.key) {
+        case 'ArrowLeft':
+          event.preventDefault();
+          if (canGoPrevious) {
+            previousSlide();
+          }
+          break;
+        case 'ArrowRight':
+          event.preventDefault();
+          if (canGoNext) {
+            nextSlide();
+          }
+          break;
+        case 'Home':
+          event.preventDefault();
+          if (slideCount > 0) {
+            navigateToSlide(0);
+          }
+          break;
+        case 'End':
+          event.preventDefault();
+          if (slideCount > 0) {
+            navigateToSlide(slideCount - 1);
+          }
+          break;
+        case 'Escape':
+          event.preventDefault();
+          reset();
+          break;
+        case 'r':
+          if (event.ctrlKey || event.metaKey) {
+            event.preventDefault();
+            reset();
+          }
+          break;
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [canGoNext, canGoPrevious, slideCount, nextSlide, previousSlide, navigateToSlide, reset]);
+
+  // Update navigation context when slide changes
+  useEffect(() => {
+    if (currentScene && currentSlideIndex >= 0) {
+      updateContext({
+        sceneSlug: currentScene.slug,
+        slideId: currentSlide?.id?.toString(),
+        coordinates: {
+          x: currentSlideIndex,
+          y: 0,
+          z: 0
+        }
+      });
+    }
+  }, [currentScene, currentSlideIndex, currentSlide, updateContext]);
 
   if (isLoading) {
     return (
@@ -75,7 +150,55 @@ export const SceneViewer: React.FC<SceneViewerProps> = ({ sceneId, className }) 
     );
   }
 
-  // Handle slide-based scenes (card, document, etc.)
+  // Handle card scenes
+  if (currentScene.scene_type === 'card') {
+    return (
+      <div className={className}>
+        <CardSceneViewer
+          sceneId={sceneId}
+          className="h-full"
+        />
+      </div>
+    );
+  }
+
+  // Handle document scenes
+  if (currentScene.scene_type === 'document') {
+    return (
+      <div className={className}>
+        <DocumentSceneViewer
+          sceneId={sceneId}
+          className="h-full"
+        />
+      </div>
+    );
+  }
+
+  // Handle dashboard scenes
+  if (currentScene.scene_type === 'dashboard') {
+    return (
+      <div className={className}>
+        <DashboardSceneViewer
+          sceneId={sceneId}
+          className="h-full"
+        />
+      </div>
+    );
+  }
+
+  // Handle roadmap scenes
+  if (currentScene.scene_type === 'roadmap') {
+    return (
+      <div className={className}>
+        <RoadmapSceneViewer
+          sceneId={sceneId}
+          className="h-full"
+        />
+      </div>
+    );
+  }
+
+  // Handle other slide-based scenes
   if (slideCount === 0) {
     return (
       <Card className={className}>
@@ -150,6 +273,32 @@ export const SceneViewer: React.FC<SceneViewerProps> = ({ sceneId, className }) 
               >
                 <RotateCcw className="h-4 w-4" />
               </Button>
+              
+              {/* Feedback Buttons */}
+              <div className="flex items-center space-x-1 ml-4 pl-4 border-l">
+                <FeedbackButton
+                  contentType="scene"
+                  contentId={currentScene.id.toString()}
+                  feedbackType="comment"
+                  variant="ghost"
+                  size="sm"
+                  showLabel={false}
+                />
+                <FeedbackButton
+                  contentType="scene"
+                  contentId={currentScene.id.toString()}
+                  feedbackType="bookmark"
+                  variant="ghost"
+                  size="sm"
+                  showLabel={false}
+                />
+                
+                {/* Sync Indicator */}
+                <SyncIndicator
+                  sceneId={currentScene.id}
+                  showLabels={false}
+                />
+              </div>
             </div>
 
             <Button

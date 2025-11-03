@@ -14,6 +14,8 @@ use App\Http\Controllers\Api\SubgraphController;
 use App\Http\Controllers\Api\SceneItemController;
 use App\Http\Controllers\Api\SlideController;
 use App\Http\Controllers\Api\SlideItemController;
+use App\Http\Controllers\Api\FeedbackController;
+use App\Http\Controllers\Api\SceneLinkController;
 use App\Http\Controllers\Auth\AdminAuthController;
 
 /*
@@ -220,10 +222,37 @@ Route::prefix('subgraphs')->middleware(['auth:sanctum', 'admin'])->group(functio
 Route::prefix('scene-items')->middleware(['auth:sanctum', 'admin'])->group(function () {
     Route::get('/', [SceneItemController::class, 'index']);
     Route::post('/', [SceneItemController::class, 'store']);
+    Route::get('/by-type', [SceneItemController::class, 'getByType']);
     Route::get('/{sceneItem}', [SceneItemController::class, 'show']);
     Route::put('/{sceneItem}', [SceneItemController::class, 'update']);
     Route::delete('/{sceneItem}', [SceneItemController::class, 'destroy']);
     Route::put('/{sceneItem}/position', [SceneItemController::class, 'updatePosition']);
     Route::put('/{sceneItem}/dimensions', [SceneItemController::class, 'updateDimensions']);
-    Route::get('/by-type', [SceneItemController::class, 'getByType']);
+});
+
+// Feedback API routes (authenticated users)
+Route::prefix('feedback')->middleware(['auth:sanctum'])->group(function () {
+    Route::get('/', [FeedbackController::class, 'index']);
+    Route::post('/', [FeedbackController::class, 'store']);
+    Route::get('/{feedback}', [FeedbackController::class, 'show']);
+    Route::put('/{feedback}', [FeedbackController::class, 'update']);
+    Route::delete('/{feedback}', [FeedbackController::class, 'destroy']);
+    Route::post('/{feedback}/comments', [FeedbackController::class, 'addComment']);
+    Route::put('/comments/{comment}', [FeedbackController::class, 'updateComment']);
+    Route::delete('/comments/{comment}', [FeedbackController::class, 'deleteComment']);
+});
+
+// Scene Link API routes (authenticated users)
+Route::prefix('scene-links')->middleware(['auth:sanctum'])->group(function () {
+    Route::get('/', [SceneLinkController::class, 'index']);
+    Route::post('/', [SceneLinkController::class, 'store']);
+    Route::get('/{sceneLink}', [SceneLinkController::class, 'show']);
+    Route::put('/{sceneLink}', [SceneLinkController::class, 'update']);
+    Route::delete('/{sceneLink}', [SceneLinkController::class, 'destroy']);
+    Route::post('/bidirectional', [SceneLinkController::class, 'createBidirectionalLink']);
+});
+
+// Scene-specific link routes
+Route::prefix('scenes')->middleware(['auth:sanctum'])->group(function () {
+    Route::get('/{sceneId}/links', [SceneLinkController::class, 'getSceneLinks']);
 });

@@ -9,7 +9,7 @@ import { urlSyncService } from '@protogen/shared/systems/navigator';
 import { DialogContainer } from '@protogen/shared/systems/dialog/components';
 import { useDialog } from '@protogen/shared/systems/dialog';
 import { toolbarSystem, widgetRegistry, userMenuWidgetDefinition } from '@protogen/shared/systems/toolbar';
-// Removed unused Button import
+import { apiClient } from '@protogen/shared/services/ApiClient';
 
 interface User {
   id: number;

@@ -79,18 +79,18 @@ For detailed setup instructions, see [DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## 📚 Documentation
 
-### ⭐ Current Strategic Focus
+### ⭐ Current Status
 
-**📍 START HERE for current development priorities:**
+**📍 START HERE for current project status:**
 
 | Document | Description |
 |----------|-------------|
-| [**Strategic Focus**](docs/active-development/strategic-focus/README.md) | **Current North Star** - Graph-first development plan, active sprint, and prioritized backlog |
-| [**Current Sprint**](docs/active-development/strategic-focus/CURRENT_SPRINT.md) | Active sprint tasks and progress (Sprint 1: Graph Studio Extraction) |
-| [**Backlog**](docs/active-development/strategic-focus/BACKLOG.md) | Prioritized feature backlog (P0-P4) with sprint breakdown |
-| [**Strategic Decisions**](docs/active-development/strategic-focus/DECISIONS.md) | Key decisions and rationale (Graph-first priority, Card authoring pause) |
+| [**Current Status**](docs/CURRENT_STATUS.md) | **Current State Overview** - Complete system status, capabilities, and next priorities |
+| [**Architecture Overview**](docs/ARCHITECTURE_OVERVIEW.md) | **System Architecture** - Comprehensive architecture diagrams and technical overview |
+| [**Strategic Focus**](docs/active-development/strategic-focus/README.md) | **Development Priorities** - Current development focus and strategic decisions |
+| [**Backlog**](docs/active-development/strategic-focus/BACKLOG.md) | **Feature Backlog** - Prioritized feature backlog with implementation planning |
 
-**For AI Agents**: Reference `/docs/active-development/strategic-focus/` to orient on current priorities.
+**For AI Agents**: Reference `/docs/CURRENT_STATUS.md` to understand the current system state and capabilities.
 
 ---
 
@@ -169,56 +169,49 @@ protogen/
 
 ## 🎯 Current Status
 
-### ✅ Completed Phases
+### ✅ **Core Systems Complete** (October 2025)
 
-- **Phase 1**: Core Foundation (Edge weights, Registry system)
-- **Phase 2**: Scene & Deck Layer (Models, API, Context system)
-- **Phase 3**: Snapshot System (Versioning, retention, rollback)
-- **Phase 4**: Shared Library & Hydration (TypeScript types, services)
-- **Phase 7**: Stage System Removal (Clean architecture migration)
+Protogen is now a fully functional multi-tenant platform with all core systems implemented:
 
-### 🚀 **Current Evolution: Central Graph System**
+- ✅ **Complete Scene System**: Graph, Card, Document, Dashboard, and Roadmap scene types
+- ✅ **Central Graph Architecture**: Subgraphs, scene items, and efficient graph operations  
+- ✅ **Multi-Tenant Support**: Isolated content with shared knowledge aggregation
+- ✅ **Unified Navigation**: Scene-first routing with context-aware URLs
+- ✅ **Feedback System**: Comments, ratings, and moderation capabilities
+- ✅ **Permission System**: Standing-based access control with role management
+- ✅ **Scene Linking**: Synchronized navigation between related scenes
 
-**Status**: Completed October 2025 - See [Central Graph Roadmap](docs/active-development/CENTRAL_GRAPH_ROADMAP.md)
+### 🚀 **Recent Achievements** (October 2025)
 
-The system is evolving to a **Central Graph System** that simplifies graph traversal while maintaining the excellent multi-tenant, snapshot, and scene type systems. This evolution introduces:
+- **Scene Linking & Synchronization**: Phase↔architecture scene coordination with sync indicators
+- **Architecture Scene Type**: Complete architecture visualization with service, database, and infrastructure nodes
+- **Roadmap Scene Type**: Project timeline management with phases, milestones, and progress tracking
+- **Plugin System Design**: Comprehensive architecture for future extensibility
 
-- **Central Graph**: Single source of truth for all graph data
-- **Subgraph System**: Logical groupings of nodes for efficient traversal
-- **Enhanced Scene Items**: Spatial positioning for all scene types
-- **Improved Performance**: Optimized graph operations and caching
+### 🎯 **Next Development Priorities**
 
-### 🎨 Current Focus: Authoring-Viewing Unification
+**Phase 1: Advanced Authoring** (Q1 2026)
+- Authoring overlay for unified content creation
+- Real-time preview system
+- Enhanced collaboration features
 
-**Status**: Planning Complete (October 2025) - Ready for Implementation
+**Phase 2: Plugin System** (Q2-Q3 2026)  
+- Core plugin infrastructure
+- Custom scene types and widgets
+- External data source integration
 
-Comprehensive plan for unified authoring-viewing experience:
+**Phase 3: Advanced Features** (Q4 2026)
+- AI integration and content recommendations
+- Advanced analytics and insights
+- Enhanced security and compliance
 
-- 📋 **18 Specifications Complete**: Architecture, integration, scene types, testing
-- 🎯 **3 Milestones Defined**: M1 (Card+Core, 6-8 weeks), M2 (Document, 4-6 weeks), M3 (Graph, 4-6 weeks)
-- 🏗️ **Extends Existing Systems**: Navigator, Toolbar, Scene, Dialog, Orchestrator
-- 🎬 **Scene Types**: Card (text/image/layered), Document (multi-page, anchors), Graph (design workshop), Video (deferred)
-- ✨ **New Capabilities**: Authoring overlay, preview service, ToC drawer, preview carousel
-- 🎪 **Implementation Ready**: Target start December 2025, completion June 2026
+### 📊 **System Capabilities**
 
-See [Authoring-Viewing Unification Plan](docs/active-development/AUTHORING_VIEWING_UNIFICATION.md) for details.
+**For End Users**: Scene exploration, graph interaction, content consumption, feedback participation
+**For Content Creators**: Scene authoring, graph building, content management, collaboration
+**For Administrators**: User management, content moderation, system configuration, analytics
 
-### 🔄 Previous Achievements
-
-- ✅ **Scene Management**: CRUD operations with Flow System (Phase 2.5)
-- ✅ **Flow System**: Multi-step workflows replacing wizards
-- ✅ **Central Graph System**: Subgraphs and scene items (October 2025)
-- ✅ **Navigation**: Breadcrumbs, history, scene-first routing
-- ✅ **Dialog System**: 6 dialog types including full-screen
-- ✅ **Toolbar System**: Multi-edge support with drawers
-
-### 📋 Upcoming Phases
-
-- **Central Graph System**: Complete the central graph architecture
-- **Unified Interface**: Merge admin and portal interfaces
-- **Modular Navigator**: Enhanced scene navigation and authoring
-- **User Registration**: Modern authentication and OAuth integration
-- **Tenant Templates**: Advanced tenant configuration system
+See [Current Status](docs/CURRENT_STATUS.md) for detailed system capabilities and metrics.
 
 ## 🛠️ Development Commands
 

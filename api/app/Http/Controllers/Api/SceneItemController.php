@@ -208,4 +208,43 @@ class SceneItemController extends Controller
             ], 500);
         }
     }
+
+    /**
+     * Get scene items by type for a scene.
+     */
+    public function getByType(Request $request): JsonResponse
+    {
+        try {
+            $validated = $request->validate([
+                'scene_id' => 'required|exists:scenes,id',
+                'item_type' => 'required|string'
+            ]);
+
+            $scene = Scene::findOrFail($validated['scene_id']);
+            
+            $sceneItems = $scene->items()
+                ->where('item_type', $validated['item_type'])
+                ->with(['slide'])
+                ->orderBy('z_index')
+                ->get();
+
+            return response()->json([
+                'success' => true,
+                'data' => $sceneItems,
+                'message' => 'Scene items retrieved successfully'
+            ]);
+
+        } catch (ValidationException $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors' => $e->errors()
+            ], 422);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to retrieve scene items: ' . $e->getMessage()
+            ], 500);
+        }
+    }
 }
