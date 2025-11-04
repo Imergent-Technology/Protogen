@@ -201,3 +201,4 @@ class ArchitectureTypesSeeder extends Seeder
 }
 
 
+

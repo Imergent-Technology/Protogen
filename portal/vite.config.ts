@@ -28,6 +28,6 @@ export default defineConfig({
     host: '0.0.0.0',  // Allow access from outside the container
     port: 3000,       // Match exposed port in Docker
     strictPort: true, // Fail if 3000 is not available
-    allowedHosts: ['protogen.local', 'localhost', '127.0.0.1']
+    allowedHosts: ['portal.protogen.local', 'protogen.local', 'localhost', '127.0.0.1']
   }
 })

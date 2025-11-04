@@ -29,9 +29,12 @@ services:
       - api
     networks:
       - app-network
+      - immergent-proxy-network
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.api.rule=Host(`api.protogen.local`)"
+      - "traefik.http.routers.api.entrypoints=websecure"
+      - "traefik.http.routers.api.tls=true"
       - "traefik.http.services.api.loadbalancer.server.port=80"
 
   # PostgreSQL
@@ -68,9 +71,12 @@ services:
       - "3388:3000"
     networks:
       - app-network
+      - immergent-proxy-network
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.portal.rule=Host(`portal.protogen.local`)"
+      - "traefik.http.routers.portal.entrypoints=websecure"
+      - "traefik.http.routers.portal.tls=true"
       - "traefik.http.services.portal.loadbalancer.server.port=3000"
 
   # React admin dev server - Admin Portal
@@ -89,9 +95,12 @@ services:
       - "3355:3001"
     networks:
       - app-network
+      - immergent-proxy-network
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.admin.rule=Host(`admin.protogen.local`)"
+      - "traefik.http.routers.admin.entrypoints=websecure"
+      - "traefik.http.routers.admin.tls=true"
       - "traefik.http.services.admin.loadbalancer.server.port=3001"
 
   # pgAdmin - PostgreSQL GUI
@@ -111,9 +120,12 @@ services:
       - postgres
     networks:
       - app-network
+      - immergent-proxy-network
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.pgadmin.rule=Host(`pgadmin.protogen.local`)"
+      - "traefik.http.routers.pgadmin.entrypoints=websecure"
+      - "traefik.http.routers.pgadmin.tls=true"
       - "traefik.http.services.pgadmin.loadbalancer.server.port=80"
 
 volumes:
@@ -123,3 +135,5 @@ volumes:
 networks:
   app-network:
     driver: bridge
+  immergent-proxy-network:
+    external: true

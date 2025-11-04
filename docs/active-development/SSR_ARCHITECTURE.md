@@ -421,7 +421,7 @@ cd ../api
 SSR_ENABLED=true uvicorn main:app --reload
 
 # Test SSR endpoint
-curl http://localhost:8080/scene/abc123
+curl http://api.protogen.local:3333/scene/abc123
 # Should return pre-rendered HTML
 ```
 

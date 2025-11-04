@@ -19,6 +19,30 @@ As the **foundational prototype** in a three-phase evolution (Protogen → Endog
 - **🔗 Context System**: Precise content anchoring and navigation
 - **📈 Analytics & Feedback**: Comprehensive engagement tracking and community insights
 
+## 🌐 DNS Records for Public Network Interfaces
+
+**All Protogen services use DNS records for public network interfaces.** Unless specifically needed for technical reasons (e.g., Docker internal networking), all URLs in documentation should use the following DNS records:
+
+| Service | DNS Record | Port | Purpose |
+|---------|-----------|------|---------|
+| **User Portal** | `portal.protogen.local` | 3388 | User-facing application |
+| **Admin Panel** | `admin.protogen.local` | 3355 | Administrative interface |
+| **API** | `api.protogen.local` | 3333 | REST API endpoints |
+| **PGAdmin** | `pgadmin.protogen.local` | 3322 | Database administration |
+| **PostgreSQL** | `localhost` | 3311 | Direct database access |
+
+**Configuration**: Add these records to your `/etc/hosts` file (or Windows equivalent):
+```
+127.0.0.1 api.protogen.local
+127.0.0.1 portal.protogen.local
+127.0.0.1 admin.protogen.local
+127.0.0.1 pgadmin.protogen.local
+```
+
+📖 **Full DNS documentation**: [docs/DNS_AND_ROUTING.md](docs/DNS_AND_ROUTING.md)
+
+---
+
 ## ⚠️ IMPORTANT: Development Caching Issue
 
 **If UI changes don't appear in your browser**, this is a known multi-layer caching issue.
@@ -62,10 +86,10 @@ Then hard refresh your browser (Ctrl+Shift+R / Cmd+Shift+R).
    **Note**: This project uses Docker-first development. All backend services run in containers. Frontend development servers provide hot-reload capabilities.
 
 3. **Access the applications**
-   - **User Portal**: http://portal.protogen.local:3388 (or http://localhost:3388)
-   - **Admin Panel**: http://admin.protogen.local:3355 (or http://localhost:3355)
-   - **API**: http://api.protogen.local:3333 (or http://localhost:3333)
-   - **Database Admin**: http://pgadmin.protogen.local:3322 (or http://localhost:3322)
+   - **User Portal**: http://portal.protogen.local:3388
+   - **Admin Panel**: http://admin.protogen.local:3355
+   - **API**: http://api.protogen.local:3333
+   - **Database Admin**: http://pgadmin.protogen.local:3322
    - **PostgreSQL**: localhost:3311
 
 ### First-Time Setup
@@ -302,7 +326,7 @@ Advanced slideshow presentations with:
 
 ### Environment Setup
 - Copy `env.template` to `api/.env` and configure
-- Ensure `protogen.local` is in your hosts file
+- Ensure DNS records (`api.protogen.local`, `portal.protogen.local`, `admin.protogen.local`, `pgadmin.protogen.local`) are in your hosts file
 - Run setup scripts for initial configuration
 
 ### Shared Configuration

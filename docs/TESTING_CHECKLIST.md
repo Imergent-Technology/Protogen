@@ -29,15 +29,15 @@ docker-compose ps
 
 ### Test Each Application
 
-- [ ] **Portal**: http://protogen.local:3000 (should load)
-- [ ] **Admin**: http://protogen.local:3001 (should load)
-- [ ] **API Health**: http://protogen.local:8080 (should return Laravel page)
-- [ ] **Database Admin**: http://protogen.local:5050 (pgAdmin login)
+- [ ] **Portal**: http://portal.protogen.local:3388 (should load)
+- [ ] **Admin**: http://admin.protogen.local:3355 (should load)
+- [ ] **API Health**: http://api.protogen.local:3333 (should return Laravel page)
+- [ ] **Database Admin**: http://pgadmin.protogen.local:3322 (pgAdmin login)
 
 **If ERR_CONNECTION_REFUSED**:
 1. Check `docker-compose ps` - are containers running?
-2. Check `/etc/hosts` - is `protogen.local` mapped to `127.0.0.1`?
-3. Check ports - are 3000-3002, 8080, 5050 available?
+2. Check `/etc/hosts` - are DNS records (`api.protogen.local`, `portal.protogen.local`, `admin.protogen.local`, `pgadmin.protogen.local`) mapped to `127.0.0.1`?
+3. Check ports - are 3333, 3388, 3355, 3322, 3311 available?
 
 ---
 
@@ -66,7 +66,7 @@ docker exec -it api php artisan tinker
 # Get authentication token first (if needed)
 # Then test graph traversal
 
-curl -X POST http://protogen.local:8080/api/graph/traverse \
+curl -X POST http://api.protogen.local:3333/api/graph/traverse \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer YOUR_TOKEN_HERE" \
   -d '{
@@ -98,7 +98,7 @@ docker exec -it api php artisan tinker
 
 ```bash
 # Get ego network for a node
-curl "http://protogen.local:8080/api/graph/ego-net?node_id=1&depth=1" \
+curl "http://api.protogen.local:3333/api/graph/ego-net?node_id=1&depth=1" \
   -H "Authorization: Bearer YOUR_TOKEN_HERE"
 ```
 
@@ -258,8 +258,11 @@ docker-compose logs postgres
 
 **Problem**: Port conflicts
 ```bash
-lsof -i :8080  # Check what's using port 8080
-lsof -i :3000  # Check what's using port 3000
+lsof -i :3333  # Check what's using port 3333 (API)
+lsof -i :3388  # Check what's using port 3388 (Portal)
+lsof -i :3355  # Check what's using port 3355 (Admin)
+lsof -i :3322  # Check what's using port 3322 (PGAdmin)
+lsof -i :3311  # Check what's using port 3311 (PostgreSQL)
 ```
 
 ### Database Issues
@@ -290,9 +293,8 @@ docker exec -it api php artisan cache:clear
 npm run build:all 2>&1 | tee build.log
 
 # Check for port conflicts
-lsof -i :3000
-lsof -i :3001
-lsof -i :3002
+lsof -i :3388  # Portal
+lsof -i :3355  # Admin
 ```
 
 ---

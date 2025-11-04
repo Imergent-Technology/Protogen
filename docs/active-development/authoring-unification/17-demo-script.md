@@ -43,7 +43,7 @@ This specification defines an end-to-end demo script to validate the authoring-v
 
 **Step 1.1**: Open Protogen portal
 ```
-Action: Navigate to http://protogen.local:3000
+Action: Navigate to http://portal.protogen.local:3388
 Expected: Portal loads showing home scene
 Screenshot: 01-portal-home.png
 ```

@@ -5,6 +5,30 @@
 
 ---
 
+## 🌐 DNS Records for Public Network Interfaces
+
+**All Protogen services use DNS records for public network interfaces.** Unless specifically needed for technical reasons (e.g., Docker internal networking), all URLs in documentation should use the following DNS records:
+
+| Service | DNS Record | Port | Purpose |
+|---------|-----------|------|---------|
+| **User Portal** | `portal.protogen.local` | 3388 | User-facing application |
+| **Admin Panel** | `admin.protogen.local` | 3355 | Administrative interface |
+| **API** | `api.protogen.local` | 3333 | REST API endpoints |
+| **PGAdmin** | `pgadmin.protogen.local` | 3322 | Database administration |
+| **PostgreSQL** | `localhost` | 3311 | Direct database access |
+
+**Configuration**: Add these records to your `/etc/hosts` file (or Windows equivalent):
+```
+127.0.0.1 api.protogen.local
+127.0.0.1 portal.protogen.local
+127.0.0.1 admin.protogen.local
+127.0.0.1 pgadmin.protogen.local
+```
+
+📖 **Full DNS documentation**: [DNS_AND_ROUTING.md](DNS_AND_ROUTING.md)
+
+---
+
 ## Project Structure
 
 This is a monorepo with the following modules:
@@ -49,11 +73,11 @@ Each module extends these base configurations and adds module-specific overrides
 docker compose up
 
 # Services available at:
-# - Portal:   http://localhost:3000
-# - Admin:    http://localhost:3001
-# - API:      http://localhost:8080
-# - PgAdmin:  http://localhost:5050
-# - Postgres: localhost:5432
+# - Portal:   http://portal.protogen.local:3388
+# - Admin:    http://admin.protogen.local:3355
+# - API:      http://api.protogen.local:3333
+# - PgAdmin:  http://pgadmin.protogen.local:3322
+# - Postgres: localhost:3311
 ```
 
 **Benefits of Docker-First**:
@@ -173,9 +197,9 @@ import { AdminStage } from '@/components/core/AdminStage';
    ```
 
 3. **Access applications**:
-   - Admin: http://protogen.local:3001
-   - Portal: http://protogen.local:3000
-- API: http://protogen.local:8080
+   - Admin: http://admin.protogen.local:3355
+   - Portal: http://portal.protogen.local:3388
+   - API: http://api.protogen.local:3333
 
 ### Code Quality
 
