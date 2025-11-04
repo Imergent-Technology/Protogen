@@ -290,8 +290,8 @@ export function NavigationBar() {
 - [ ] Update any documentation referencing port 3002
 - [ ] Update any environment variables referencing authoring
 - [ ] Test `docker compose up` works correctly
-- [ ] Verify portal loads at http://localhost:3000
-- [ ] Verify admin loads at http://localhost:3001
+- [ ] Verify portal loads at http://portal.protogen.local:3388
+- [ ] Verify admin loads at http://admin.protogen.local:3355
 
 ---
 

@@ -1,5 +1,21 @@
 # Troubleshooting Guide
 
+## 🌐 DNS Records for Public Network Interfaces
+
+**All Protogen services use DNS records for public network interfaces.** Unless specifically needed for technical reasons (e.g., Docker internal networking), all URLs in documentation should use the following DNS records:
+
+| Service | DNS Record | Port | Purpose |
+|---------|-----------|------|---------|
+| **User Portal** | `portal.protogen.local` | 3388 | User-facing application |
+| **Admin Panel** | `admin.protogen.local` | 3355 | Administrative interface |
+| **API** | `api.protogen.local` | 3333 | REST API endpoints |
+| **PGAdmin** | `pgadmin.protogen.local` | 3322 | Database administration |
+| **PostgreSQL** | `localhost` | 3311 | Direct database access |
+
+📖 **Full DNS documentation**: [DNS_AND_ROUTING.md](DNS_AND_ROUTING.md)
+
+---
+
 This guide covers common issues and their solutions when setting up and running the Protogen development environment.
 
 ## Common Issues
@@ -13,19 +29,25 @@ This guide covers common issues and their solutions when setting up and running 
 **Solutions:**
 1. **Ensure DNS is properly configured:**
    ```bash
-   # Check if protogen.local is in hosts file
+   # Check if DNS records are in hosts file
    grep "protogen.local" /etc/hosts
    
    # Add if missing (Linux/macOS/WSL2)
-   echo "127.0.0.1 protogen.local" | sudo tee -a /etc/hosts
+   echo "127.0.0.1 api.protogen.local" | sudo tee -a /etc/hosts
+   echo "127.0.0.1 portal.protogen.local" | sudo tee -a /etc/hosts
+   echo "127.0.0.1 admin.protogen.local" | sudo tee -a /etc/hosts
+   echo "127.0.0.1 pgadmin.protogen.local" | sudo tee -a /etc/hosts
    
    # Windows (PowerShell as Administrator)
-   Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" "`n127.0.0.1 protogen.local"
+   Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" "`n127.0.0.1 api.protogen.local"
+   Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" "`n127.0.0.1 portal.protogen.local"
+   Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" "`n127.0.0.1 admin.protogen.local"
+   Add-Content "$env:SystemRoot\System32\drivers\etc\hosts" "`n127.0.0.1 pgadmin.protogen.local"
    ```
 
 2. **Verify Vite configuration:**
-   - Check that `allowedHosts` includes `protogen.local` in both `admin/vite.config.ts` and `ui/vite.config.ts`
-   - Restart containers after making changes: `docker-compose restart admin ui`
+   - Check that `allowedHosts` includes `portal.protogen.local` and `admin.protogen.local` in both `admin/vite.config.ts` and `portal/vite.config.ts`
+   - Restart containers after making changes: `docker-compose restart admin portal`
 
 3. **Check Laravel CORS configuration:**
    - Verify `api/config/cors.php` has correct `allowed_origins`
@@ -113,10 +135,18 @@ This guide covers common issues and their solutions when setting up and running 
 1. **Check port usage:**
    ```bash
    # Linux/macOS
-   lsof -i :8080
+   lsof -i :3333  # API
+   lsof -i :3388  # Portal
+   lsof -i :3355  # Admin
+   lsof -i :3322  # PGAdmin
+   lsof -i :3311  # PostgreSQL
    
    # Windows
-   netstat -ano | findstr :8080
+   netstat -ano | findstr :3333
+   netstat -ano | findstr :3388
+   netstat -ano | findstr :3355
+   netstat -ano | findstr :3322
+   netstat -ano | findstr :3311
    ```
 
 2. **Stop conflicting services:**
@@ -125,7 +155,11 @@ This guide covers common issues and their solutions when setting up and running 
    docker-compose down
    
    # Kill processes using specific ports
-   sudo kill -9 $(lsof -t -i:8080)
+   sudo kill -9 $(lsof -t -i:3333)  # API
+   sudo kill -9 $(lsof -t -i:3388)  # Portal
+   sudo kill -9 $(lsof -t -i:3355)  # Admin
+   sudo kill -9 $(lsof -t -i:3322)  # PGAdmin
+   sudo kill -9 $(lsof -t -i:3311)  # PostgreSQL
    ```
 
 3. **Change ports in docker-compose.yml if needed**
@@ -155,11 +189,11 @@ This guide covers common issues and their solutions when setting up and running 
 ### 7. DNS Resolution Issues
 
 **Symptoms:**
-- Cannot access `progress.local`
+- Cannot access `api.protogen.local`, `portal.protogen.local`, etc.
 - Browser shows "This site can't be reached"
 
 **Solutions:**
-1. **Verify hosts file entry:**
+1. **Verify hosts file entries:**
    ```bash
    # Linux/macOS/WSL2
    cat /etc/hosts | grep protogen.local
@@ -171,10 +205,14 @@ This guide covers common issues and their solutions when setting up and running 
 2. **Test DNS resolution:**
    ```bash
    # Linux/macOS/WSL2
-   ping protogen.local
+   ping api.protogen.local
+   ping portal.protogen.local
+   ping admin.protogen.local
    
    # Windows
-   ping protogen.local
+   ping api.protogen.local
+   ping portal.protogen.local
+   ping admin.protogen.local
    ```
 
 3. **Clear DNS cache:**
@@ -240,13 +278,16 @@ docker exec -it api php artisan migrate:status
 ### Network Diagnostics
 ```bash
 # Test API endpoint
-curl -v http://protogen.local:8080/api/graph/nodes
+curl -v http://api.protogen.local:3333/api/graph/nodes
 
 # Test frontend
-curl -v http://protogen.local:3001
+curl -v http://admin.protogen.local:3355
+curl -v http://portal.protogen.local:3388
 
 # Check port availability
-netstat -tulpn | grep :8080
+netstat -tulpn | grep :3333  # API
+netstat -tulpn | grep :3388  # Portal
+netstat -tulpn | grep :3355  # Admin
 ```
 
 ## Getting Help

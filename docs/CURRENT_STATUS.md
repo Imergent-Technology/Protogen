@@ -214,3 +214,4 @@ The progression from Protogen → Endogen → Ethosphere represents a journey fr
 *For detailed technical documentation, see the [Architecture Overview](ARCHITECTURE_OVERVIEW.md) and other documents in the `docs/` directory.*
 
 
+

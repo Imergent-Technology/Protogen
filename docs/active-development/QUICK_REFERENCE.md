@@ -355,8 +355,8 @@ docker-compose up -d
 npm run dev
 
 # This runs concurrently:
-# - portal: http://localhost:3000
-# - admin: http://localhost:3001
+# - portal: http://portal.protogen.local:3388
+# - admin: http://admin.protogen.local:3355
 # - shared library watch mode
 ```
 

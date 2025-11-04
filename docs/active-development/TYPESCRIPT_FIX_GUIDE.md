@@ -245,8 +245,8 @@ cd ../admin && npm install && npm run build
 docker-compose restart portal admin
 
 # 4. Verify applications load
-curl http://localhost:3000
-curl http://localhost:3001
+curl http://portal.protogen.local:3388
+curl http://admin.protogen.local:3355
 ```
 
 ---

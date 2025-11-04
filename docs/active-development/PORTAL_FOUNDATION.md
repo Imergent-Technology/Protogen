@@ -9,7 +9,7 @@ This document covers the complete Portal foundation setup, including all issues 
 The Portal is now completely functional with a modern app-like interface and working OAuth authentication.
 
 ### **✅ Portal Status**
-- **URL**: http://protogen.local:3000
+- **URL**: http://portal.protogen.local:3388
 - **Status**: ✅ Fully Operational
 - **React Hooks**: ✅ Working
 - **Shared Library**: ✅ Working
@@ -96,7 +96,7 @@ The Portal is now completely functional with a modern app-like interface and wor
 - Complete OAuth flow simulation
 
 ### **Test OAuth Flow**
-1. Visit Portal: http://protogen.local:3000
+1. Visit Portal: http://portal.protogen.local:3388
 2. Click "Test OAuth Login": Simulates OAuth flow
 3. Or use real OAuth: Click "Sign in with Google" for real flow
 4. Verify Login: Should show user as logged in
@@ -142,7 +142,7 @@ const { context, updateContext, sceneId, sceneSlug } = useCurrentContext();
 ## 📱 **How to Test**
 
 ### **Basic Portal Access**
-1. Visit Portal: http://protogen.local:3000
+1. Visit Portal: http://portal.protogen.local:3388
 2. Verify modern UI loads correctly
 3. Test sidebar toggle functionality
 4. Test responsive behavior (resize window)

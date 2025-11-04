@@ -5,6 +5,28 @@
 
 ---
 
+## 🌐 DNS Records for Public Network Interfaces
+
+**All Protogen services use DNS records for public network interfaces.** Unless specifically needed for technical reasons (e.g., Docker internal networking), all URLs in documentation should use the following DNS records:
+
+| Service | DNS Record | Port | Purpose |
+|---------|-----------|------|---------|
+| **User Portal** | `portal.protogen.local` | 3388 | User-facing application |
+| **Admin Panel** | `admin.protogen.local` | 3355 | Administrative interface |
+| **API** | `api.protogen.local` | 3333 | REST API endpoints |
+| **PGAdmin** | `pgadmin.protogen.local` | 3322 | Database administration |
+| **PostgreSQL** | `localhost` | 3311 | Direct database access |
+
+**Configuration**: Add these records to your `/etc/hosts` file (or Windows equivalent):
+```
+127.0.0.1 api.protogen.local
+127.0.0.1 portal.protogen.local
+127.0.0.1 admin.protogen.local
+127.0.0.1 pgadmin.protogen.local
+```
+
+---
+
 ## 🌐 Port and Subdomain Mapping
 
 All Protogen services use the **33XX port prefix** for consistency:
